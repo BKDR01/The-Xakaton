@@ -1,24 +1,38 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FaStar, FaMapMarkerAlt, FaCalendarAlt, FaDollarSign, FaUserMd, FaCertificate } from 'react-icons/fa';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 export const DoctorCard = ({ doctor, onSelect }) => {
+
+  useEffect(() => {
+    AOS.init({
+      duration: 1000, // длительность анимации
+      once: true,     // анимация один раз
+    });
+  }, []);
+
   return (
-    <div className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 overflow-hidden">
+    <div
+      id='doctors'
+      className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-gray-100 overflow-hidden"
+      data-aos="fade-up" // <--- добавляем анимацию
+    >
       <div className="relative bg-gradient-to-br from-blue-50 to-indigo-50 p-6">
         <div className="flex items-start gap-4">
           <div className="relative">
             <div className="w-20 h-20 rounded-2xl overflow-hidden ring-4 ring-white shadow-lg">
-              <img 
-                src={doctor.avatar} 
-                alt={`Dr. ${doctor.firstName} ${doctor.lastName}`} 
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
+              <img
+                src={doctor.avatar}
+                alt={`Dr. ${doctor.firstName} ${doctor.lastName}`}
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
               />
             </div>
             <div className="absolute -bottom-2 -right-2 bg-green-500 w-6 h-6 rounded-full border-2 border-white flex items-center justify-center">
               <div className="w-2 h-2 bg-white rounded-full"></div>
             </div>
           </div>
-          
+
           <div className="flex-1">
             <h3 className="text-xl font-bold text-gray-800 mb-1 group-hover:text-blue-600 transition-colors">
               Dr. {doctor.firstName} {doctor.lastName}
@@ -27,13 +41,13 @@ export const DoctorCard = ({ doctor, onSelect }) => {
               <FaUserMd className="w-3 h-3" />
               {doctor.specialization}
             </p>
-            
+
             <div className="flex items-center gap-2 mb-2">
               <div className="flex items-center text-yellow-500">
                 {[...Array(5)].map((_, i) => (
-                  <FaStar 
-                    key={i} 
-                    className={`w-3 h-3 ${i < Math.floor(doctor.rating) ? 'text-yellow-400' : 'text-gray-300'}`} 
+                  <FaStar
+                    key={i}
+                    className={`w-3 h-3 ${i < Math.floor(doctor.rating) ? 'text-yellow-400' : 'text-gray-300'}`}
                   />
                 ))}
               </div>
@@ -73,7 +87,6 @@ export const DoctorCard = ({ doctor, onSelect }) => {
           </div>
         </div>
 
-        {/* Availability */}
         <div>
           <p className="text-xs font-semibold text-gray-700 mb-2">Available Days:</p>
           <div className="flex flex-wrap gap-1">
@@ -90,7 +103,6 @@ export const DoctorCard = ({ doctor, onSelect }) => {
           </div>
         </div>
 
-        {/* Languages */}
         <div>
           <p className="text-xs font-semibold text-gray-700 mb-2">Languages:</p>
           <div className="flex flex-wrap gap-1">
@@ -108,9 +120,8 @@ export const DoctorCard = ({ doctor, onSelect }) => {
         </div>
       </div>
 
-      {/* Card Footer */}
       <div className="px-6 pb-6">
-        <button 
+        <button
           onClick={() => onSelect(doctor)}
           className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-3 px-4 rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 transform group-hover:scale-105 shadow-lg"
         >

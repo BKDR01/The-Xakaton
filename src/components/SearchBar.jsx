@@ -1,5 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FaSearch, FaFilter, FaMapMarkerAlt } from 'react-icons/fa';
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 
 export const SearchBar = ({
   searchTerm,
@@ -8,19 +10,29 @@ export const SearchBar = ({
   selectedSpecialization,
   onSpecializationChange
 }) => {
+
+  useEffect(() => {
+    AOS.init({
+      duration: 1000, // длительность анимации
+      once: true,     // анимация один раз
+    });
+  }, []);
+
   return (
     <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-8 py-6 border-b border-gray-100">
+      <div
+        id='search'
+        className="bg-gradient-to-r from-blue-50 to-indigo-50 px-8 py-6 border-b border-gray-100"
+        data-aos="fade-down"
+      >
         <h2 className="text-2xl font-bold text-gray-800 mb-2">Find Your Perfect Doctor</h2>
         <p className="text-gray-600">Search through our network of verified healthcare professionals</p>
       </div>
 
-      {/* Search Form */}
-      <div className="p-8">
+      <div className="p-8" data-aos="fade-up">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Main Search */}
-          <div className="lg:col-span-5 relative">
+          <div className="lg:col-span-5 relative" data-aos="fade-right">
             <label className="block text-sm font-semibold text-gray-700 mb-3">
               Search Doctors
             </label>
@@ -39,7 +51,7 @@ export const SearchBar = ({
           </div>
 
           {/* Specialization Filter */}
-          <div className="lg:col-span-4 relative">
+          <div className="lg:col-span-4 relative" data-aos="fade-up">
             <label className="block text-sm font-semibold text-gray-700 mb-3">
               Specialization
             </label>
@@ -63,7 +75,7 @@ export const SearchBar = ({
           </div>
 
           {/* Location */}
-          <div className="lg:col-span-3 relative">
+          <div className="lg:col-span-3 relative" data-aos="fade-left">
             <label className="block text-sm font-semibold text-gray-700 mb-3">
               Location
             </label>
@@ -81,7 +93,7 @@ export const SearchBar = ({
         </div>
 
         {/* Quick Filters */}
-        <div className="mt-8 pt-6 border-t border-gray-100">
+        <div className="mt-8 pt-6 border-t border-gray-100" data-aos="fade-up" data-aos-delay="200">
           <p className="text-sm font-semibold text-gray-700 mb-4">Popular Searches:</p>
           <div className="flex flex-wrap gap-3">
             {['Cardiologist', 'Dermatologist', 'Pediatrician', 'Neurologist', 'Orthopedic'].map((specialty) => (
